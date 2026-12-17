@@ -23,6 +23,7 @@ import plinko from './plinko.js';
 import pirate from './pirate.js';
 import bomb from './bomb.js';
 import gacha from './gacha.js';
+import claw from './claw.js';
 
 export const GAMES = [
   island,
@@ -31,4 +32,5 @@ export const GAMES = [
   pirate,
   bomb,
   gacha,
+  claw,
 ];
