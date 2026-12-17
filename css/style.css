@@ -146,10 +146,26 @@ textarea { resize: vertical; }
 @keyframes pop { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 
 /* ---------- QR 대기실 ---------- */
-.lobby { display: grid; grid-template-columns: minmax(260px, 360px) 1fr; gap: 16px; align-items: start; }
+.lobby { display: grid; grid-template-columns: minmax(300px, 1.15fr) 1fr; gap: 16px; align-items: start; }
 @media (max-width: 720px) { .lobby { grid-template-columns: 1fr; } }
 .qr-panel { text-align: center; }
-.qr { background: #fff; border-radius: 14px; padding: 10px; width: min(100%, 300px); margin: 0 auto; }
+.qr { background: #fff; border-radius: 14px; padding: 12px; width: min(100%, 480px); margin: 0 auto; }
+.qr-btn { display: block; border: none; cursor: zoom-in; transition: transform .15s; }
+.qr-btn:hover { transform: scale(1.01); }
+.qr-panel > .btn { margin-top: 10px; }
+.room-code.big strong { font-size: clamp(2rem, 5vw, 3.4rem); }
+.qr-full {
+  position: fixed; inset: 0; z-index: 90; background: rgba(8, 10, 24, .94);
+  display: flex; align-items: center; justify-content: center; padding: 3vmin;
+}
+.qr-full[hidden] { display: none; }
+.qr-full-box { display: flex; align-items: center; gap: 4vmin; flex-wrap: wrap; justify-content: center; }
+.qr-big { width: min(92vw, 84vh); padding: 2vmin; border-radius: 2vmin; }
+.qr-full-side { display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.qr-full-title { font-size: clamp(1.2rem, 3vw, 2rem); font-weight: 800; margin: 0; }
+.qr-full-count { font-size: clamp(1.1rem, 2.6vw, 1.6rem); margin: 0; color: var(--muted); }
+.qr-full-count strong { color: #ffd60a; font-size: 1.4em; }
+@media (min-aspect-ratio: 4/3) { .qr-big { width: min(70vw, 88vh); } }
 .qr svg { display: block; width: 100%; height: auto; }
 .room-code { margin: 14px 0 0; color: var(--muted); }
 .room-code strong { color: var(--text); font-size: 1.4rem; letter-spacing: .15em; margin-left: 6px; }

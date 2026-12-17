@@ -268,8 +268,9 @@ function renderLobby() {
     })}
     <div class="lobby">
       <section class="panel qr-panel">
-        <div class="qr">${qrSvg(url)}</div>
+        <button class="qr qr-btn" id="qr-zoom" title="크게 보기">${qrSvg(url)}</button>
         <p class="room-code">방 코드 <strong>${esc(state.room.code)}</strong></p>
+        <button class="btn" id="qr-zoom-btn">🔍 QR 크게 보기</button>
         <div class="row">
           <input class="url" value="${esc(url)}" readonly>
           <button class="btn small" id="copy">복사</button>
@@ -285,7 +286,30 @@ function renderLobby() {
       </section>
     </div>
     <div class="actions"><button class="btn primary big" id="next">게임 선택 →</button></div>
+    <div class="qr-full" id="qr-full" hidden>
+      <div class="qr-full-box">
+        <div class="qr qr-big">${qrSvg(url)}</div>
+        <div class="qr-full-side">
+          <p class="qr-full-title">📱 QR을 찍어 참가하세요</p>
+          <p class="room-code big">방 코드 <strong>${esc(state.room.code)}</strong></p>
+          <p class="qr-full-count">참가자 <strong data-count>0</strong>명</p>
+          <button class="btn" id="qr-close">닫기 (Esc)</button>
+        </div>
+      </div>
+    </div>
   `);
+  const full = $('#qr-full');
+  const openFull = () => { full.hidden = false; };
+  const closeFull = () => { full.hidden = true; };
+  $('#qr-zoom').addEventListener('click', openFull);
+  $('#qr-zoom-btn').addEventListener('click', openFull);
+  $('#qr-close').addEventListener('click', closeFull);
+  full.addEventListener('click', (e) => { if (e.target === full) closeFull(); });
+  const onKey = (e) => {
+    if (!full.isConnected) return document.removeEventListener('keydown', onKey);
+    if (e.key === 'Escape') closeFull();
+  };
+  document.addEventListener('keydown', onKey);
   $('#copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(url);
