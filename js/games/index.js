@@ -24,6 +24,9 @@ import pirate from './pirate.js';
 import bomb from './bomb.js';
 import gacha from './gacha.js';
 import claw from './claw.js';
+import royale from './royale/index.js';
+import balloon from './balloon.js';
+import croc from './croc.js';
 
 export const GAMES = [
   island,
@@ -33,4 +36,7 @@ export const GAMES = [
   bomb,
   gacha,
   claw,
+  royale,
+  balloon,
+  croc,
 ];
