@@ -10,7 +10,7 @@ export function unlockAudio() {
   } catch { /* 소리 미지원 */ }
 }
 
-/** 룰렛 핀에 걸리는 '딱' 소리 */
+/** 짧은 '딱' 소리 (이벤트, 충돌) */
 export function tick(volume = 0.25) {
   if (!ctx) return;
   const t = ctx.currentTime;

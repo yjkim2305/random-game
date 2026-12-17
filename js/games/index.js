@@ -18,11 +18,9 @@
 // 효과음·컨페티는 js/fx.js 를 사용한다.
 
 import island from './island/index.js';
-import roulette from './roulette.js';
 import snail from './snail/index.js';
 
 export const GAMES = [
   island,
   snail,
-  roulette,
 ];

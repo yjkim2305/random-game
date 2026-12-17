@@ -17,7 +17,6 @@
 |---|---|
 | 🏝️ 무인도 리얼리티 | 수송기에서 낙하산으로 섬에 내린 참가자들이 생존 일지 이벤트(코코넛, 운석, 상어, 쓰나미, 회오리, 구조 헬기…)로 탈락합니다. 밤이 지날 때마다 밀물이 차올라 안전지대가 줄어듭니다. `최후의 생존자 당첨` 또는 `첫 탈락자 당첨`을 고를 수 있고, 1/2/4배속을 지원합니다. |
 | 🐌 달팽이 경주 | 귀여운 달팽이들이 느릿느릿 달리다 졸음, 소금, 터보 부스터 등 26가지 이벤트가 터집니다. 12마리를 넘으면 조별 예선(조당 최대 10마리, 4개 조 동시) 후 각 조 1등이 결승에 갑니다. `1등 당첨` 또는 `꼴등 당첨`. 이벤트는 `js/games/snail/events.js` 에서 고칩니다. |
-| 🎡 룰렛 | 휠을 돌리면 관성으로 감속해 멈춘 칸이 당첨입니다. 버튼을 누르거나 휠을 쓸어서 돌립니다. |
 
 당첨자는 게임을 시작하는 순간 `crypto.getRandomValues`로 정해지고, 애니메이션은 그 결과를 보여줄 뿐입니다.
 
@@ -71,7 +70,7 @@ js/room-peer.js       QR 방 (PeerJS, 대체)
 js/random.js          crypto 기반 randomInt / pick / shuffle
 js/fx.js              효과음(WebAudio 합성), 컨페티
 js/games/index.js     게임 목록
-js/games/roulette.js
+js/games/snail/       달팽이 경주 (index.js 진행, draw.js 그리기, events.js 이벤트)
 js/games/island/      무인도 리얼리티
   index.js            진행, 카메라, 연출
   terrain.js          섬 지도 절차적 생성

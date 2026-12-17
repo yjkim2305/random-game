@@ -205,23 +205,6 @@ textarea { resize: vertical; }
 .seg-btn { border: none; background: transparent; padding: 8px 12px; border-radius: 9px; cursor: pointer; color: var(--muted); }
 .seg-btn.on { background: var(--panel); color: var(--text); box-shadow: 0 2px 8px rgba(0, 0, 0, .3); }
 
-/* ===== 룰렛 ===== */
-.roulette { display: flex; flex-direction: column; align-items: center; gap: 14px; }
-.roulette-wrap { position: relative; width: min(100%, 520px); aspect-ratio: 1; display: flex; justify-content: center; }
-.roulette-canvas { display: block; touch-action: none; cursor: grab; }
-.roulette-hub {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
-  width: 22%; aspect-ratio: 1; border-radius: 50%;
-  border: 5px solid #fff;
-  background: radial-gradient(circle at 35% 30%, #ff7a93, var(--primary) 55%, #b3123a);
-  color: #fff; font-weight: 900; font-size: clamp(.8rem, 3vw, 1.2rem); letter-spacing: .05em;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, .5), inset 0 -4px 8px rgba(0, 0, 0, .25);
-  cursor: pointer; transition: transform .1s;
-}
-.roulette-hub:active:not(:disabled) { transform: translate(-50%, -50%) scale(.94); }
-.roulette-hub:disabled { cursor: default; filter: saturate(.6); }
-.roulette-hint { margin: 0; font-size: 1.1rem; min-height: 1.5em; font-weight: 600; }
-
 /* ===== 무인도 리얼리티 (배틀로얄 스타일 HUD) ===== */
 .br { display: flex; flex-direction: column; gap: 14px; --amber: #ffb52e; --hud: rgba(8, 12, 18, .72); }
 .br-scene {
