@@ -22,6 +22,7 @@ import snail from './snail/index.js';
 import plinko from './plinko.js';
 import pirate from './pirate.js';
 import bomb from './bomb.js';
+import gacha from './gacha.js';
 
 export const GAMES = [
   island,
@@ -29,4 +30,5 @@ export const GAMES = [
   plinko,
   pirate,
   bomb,
+  gacha,
 ];
