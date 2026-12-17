@@ -27,6 +27,8 @@ import claw from './claw.js';
 import royale from './royale/index.js';
 import balloon from './balloon.js';
 import croc from './croc.js';
+import penguin from './penguin.js';
+import tower from './tower.js';
 
 export const GAMES = [
   island,
@@ -39,4 +41,6 @@ export const GAMES = [
   royale,
   balloon,
   croc,
+  penguin,
+  tower,
 ];
