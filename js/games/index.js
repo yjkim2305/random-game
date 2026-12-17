@@ -19,8 +19,10 @@
 
 import island from './island/index.js';
 import snail from './snail/index.js';
+import plinko from './plinko.js';
 
 export const GAMES = [
   island,
   snail,
+  plinko,
 ];

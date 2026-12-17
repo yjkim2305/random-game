@@ -1,5 +1,5 @@
 import { GAMES } from './games/index.js';
-import { createHostRoom } from './room.js';
+import { createHostRoom, getRoomStats } from './room.js';
 import { esc, uid } from './util.js';
 import { confetti } from './fx.js';
 
@@ -111,10 +111,36 @@ function home() {
         <span>QR 코드를 띄우고, 스캔해서 들어온 사람들로 게임 시작</span>
       </button>
     </div>
+    <p class="room-stats" id="room-stats" hidden></p>
   `);
   $app.querySelectorAll('[data-mode]').forEach((btn) => {
     btn.addEventListener('click', () => (btn.dataset.mode === 'manual' ? manualSetup() : qrLobby()));
   });
+  watchRoomStats();
+}
+
+/** 첫 화면에 열린 QR 방 수 표시 (30초마다, 화면이 보일 때만) */
+let statsTimer = 0;
+function watchRoomStats() {
+  clearTimeout(statsTimer);
+  const el = $('#room-stats');
+  if (!el) return;
+  const tick = async () => {
+    if (!el.isConnected) return;
+    if (document.visibilityState !== 'hidden') {
+      try {
+        const st = await getRoomStats();
+        if (!st || !el.isConnected) return;
+        el.innerHTML = `<span class="dot ${st.live ? 'on' : ''}"></span>지금 진행 중인 QR 방 <b>${st.live}</b>개 · 접속 중 <b>${st.players}</b>명`
+          + (st.open > st.live ? ` <small>(닫히지 않은 방 ${st.open}개)</small>` : '');
+        el.hidden = false;
+      } catch (err) {
+        if (err.status === 404 || err.code === 'PGRST202') { el.hidden = true; return; } // stats.sql 미실행
+      }
+    }
+    statsTimer = setTimeout(tick, 30000);
+  };
+  tick();
 }
 
 /* ---------- 모드 1: 직접 입력 ---------- */
@@ -243,6 +269,12 @@ async function qrLobby() {
   const room = createHostRoom({
     onChange: refreshPlayers,
     onError: toast,
+    onIdleClose: () => {
+      if (state.room !== room) return;
+      state.room = null;
+      home();
+      toast('1시간 동안 활동이 없어 QR 방을 자동으로 닫았습니다.');
+    },
   });
   try {
     await room.open();

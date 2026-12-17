@@ -216,3 +216,19 @@ grant execute on function public.rg_list_players(text, text)                    
 grant execute on function public.rg_kick(text, text, text)                        to anon, authenticated;
 grant execute on function public.rg_join(text, text, text)                        to anon, authenticated;
 grant execute on function public.rg_poll(text, text)                              to anon, authenticated;
+
+/* ---------- 통계 (supabase/stats.sql 과 같은 내용) ---------- */
+create or replace function public.rg_stats()
+returns json
+language sql stable security definer set search_path = public
+as $$
+  select json_build_object(
+    'open',    (select count(*) from rg_rooms where phase <> 'closed'),
+    'live',    (select count(*) from rg_rooms where phase <> 'closed' and updated_at > now() - interval '3 minutes'),
+    'players', (select count(*) from rg_players p join rg_rooms r on r.code = p.room_code
+                where r.phase <> 'closed' and not p.kicked and p.last_seen > now() - interval '35 seconds')
+  );
+$$;
+
+revoke all on function public.rg_stats() from public;
+grant execute on function public.rg_stats() to anon, authenticated;
