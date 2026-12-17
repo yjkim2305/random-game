@@ -101,6 +101,21 @@ export function engine({ freq = 70, volume = 0.12, wobble = 0 } = {}) {
   };
 }
 
+/** 삐 (카운트다운) */
+export function beep(freq = 660, dur = 0.15, volume = 0.18) {
+  if (!ctx) return;
+  const t = ctx.currentTime;
+  const osc = ctx.createOscillator();
+  const gain = ctx.createGain();
+  osc.type = 'square';
+  osc.frequency.value = freq;
+  gain.gain.setValueAtTime(volume, t);
+  gain.gain.exponentialRampToValueAtTime(0.001, t + dur);
+  osc.connect(gain).connect(ctx.destination);
+  osc.start(t);
+  osc.stop(t + dur + 0.02);
+}
+
 /** 당첨 팡파르 */
 export function fanfare() {
   if (!ctx) return;

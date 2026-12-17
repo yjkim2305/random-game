@@ -414,6 +414,7 @@ function result(winner) {
     <div class="actions col">
       <button class="btn primary big" id="again">🔁 같은 게임 다시</button>
       <button class="btn big" id="exclude">🙅 당첨자 빼고 다시</button>
+      <button class="btn big" id="exclude-select">🙅🎮 당첨자 빼고 다른 게임 선택</button>
       <button class="btn big" id="select">🎮 다른 게임 선택</button>
       <button class="btn ghost" id="home">처음으로</button>
     </div>
@@ -423,6 +424,10 @@ function result(winner) {
   $('#exclude').addEventListener('click', () => {
     state.excluded.add(winner.id);
     play(state.lastGame);
+  });
+  $('#exclude-select').addEventListener('click', () => {
+    state.excluded.add(winner.id);
+    gameSelect();
   });
   $('#select').addEventListener('click', gameSelect);
   $('#home').addEventListener('click', () => {

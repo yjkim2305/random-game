@@ -19,8 +19,10 @@
 
 import island from './island/index.js';
 import roulette from './roulette.js';
+import snail from './snail/index.js';
 
 export const GAMES = [
   island,
+  snail,
   roulette,
 ];
